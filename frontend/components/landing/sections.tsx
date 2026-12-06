@@ -1,164 +1,148 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Image from '@/components/ui/image'
 import { Link } from '@/components/navigation/link'
 import {
   ArrowRight,
+  BriefcaseBusiness,
   Check,
-  ClipboardCopy,
+  CheckCircle2,
+  CircleHelp,
+  ClipboardCheck,
+  ClipboardList,
+  FileCheck2,
   FileSearch,
   ListChecks,
   MessageSquareText,
-  PenLine,
-  Quote,
   ScanSearch,
-  Send,
   ShieldCheck,
-  Users,
+  UserRound,
 } from 'lucide-react'
 import { LogoMark } from '@/components/brand/logo'
-import {
-  AnimatedCounter,
-  EASE_OUT,
-  ScrollReveal,
-  staggerContainer,
-  staggerItem,
-} from '@/components/motion/primitives'
-import { cn } from '@/lib/utils'
-import { ResultsChart } from './results-chart'
+import { ScrollReveal, staggerContainer, staggerItem, EASE_OUT } from '@/components/motion/primitives'
 
 function SectionHead({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
   return (
     <ScrollReveal className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-      <span className="text-xs font-semibold tracking-widest text-brand uppercase">{eyebrow}</span>
-      <h2 className="text-3xl font-bold tracking-tight text-balance md:text-4xl">{title}</h2>
-      {body && <p className="leading-relaxed text-muted-foreground text-pretty">{body}</p>}
+      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">{eyebrow}</span>
+      <h2 className="text-[30px] leading-tight font-semibold tracking-[-0.035em] text-balance text-foreground md:text-[38px]">{title}</h2>
+      {body && <p className="max-w-xl text-sm leading-[1.8] text-muted-foreground sm:text-base">{body}</p>}
     </ScrollReveal>
   )
 }
 
 const FEATURES = [
-  { icon: FileSearch, title: 'Evidence-backed scope', body: 'Every confirmed requirement links to the exact sentence the client wrote.' },
-  { icon: ScanSearch, title: 'Gap detection', body: 'Missing decisions like budget, platforms, or content ownership are flagged automatically.' },
-  { icon: MessageSquareText, title: 'Clarification questions', body: 'Vague words like “modern” or “fast” become specific questions to answer.' },
-  { icon: ListChecks, title: 'Deliverable checklist', body: 'Requirements turn into a trackable list your team can tick off.' },
-  { icon: Users, title: 'Client & freelancer views', body: 'Switch roles to submit and approve, or to audit and build.' },
-  { icon: ClipboardCopy, title: 'Copy-ready briefs', body: 'Export a clean Markdown brief to paste into any tool or proposal.' },
+  { icon: FileSearch, title: 'Requirement extraction', body: 'Turn the original project request into individual, reviewable requirements.' },
+  { icon: ScanSearch, title: 'Clarity classification', body: 'Separate confirmed details, unclear statements and decisions that are still missing.' },
+  { icon: MessageSquareText, title: 'Targeted clarifications', body: 'Give clients focused questions that resolve uncertainty before work starts.' },
+  { icon: ShieldCheck, title: 'Source-level evidence', body: 'Keep exact request quotes alongside the requirements they support.' },
+  { icon: ListChecks, title: 'Deliverables checklist', body: 'Translate agreed scope into a checklist that can be reviewed and tracked.' },
+  { icon: ClipboardCheck, title: 'Human approval', body: 'Keep the final scope reviewable and let the client approve the brief.' },
 ]
 
 export function Features() {
   return (
-    <section id="features" className="scroll-mt-20 bg-background py-20">
+    <section id="features" className="scroll-mt-20 bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHead eyebrow="Features" title="Everything you need to scope with confidence" body="From first message to signed-off brief, without guessing what the client meant." />
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {FEATURES.map((f) => (
-            <motion.article
-              key={f.title}
-              variants={staggerItem}
-              whileHover={{ y: -5, transition: { duration: 0.2, ease: EASE_OUT } }}
-              className="glass-panel group rounded-2xl border p-6 transition-shadow hover:border-brand/40 hover:shadow-lg"
-            >
-              <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-primary transition-all duration-200 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
-                <f.icon className="size-6" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{f.body}</p>
-            </motion.article>
-          ))}
+        <SectionHead eyebrow="What BriefReady does" title="From an informal request to a reviewable scope" body="A practical workflow for making project expectations explicit before estimates and delivery begin." />
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature, index) => {
+            const Icon = feature.icon
+            return (
+              <motion.article key={feature.title} variants={staggerItem} whileHover={{ y: -2, transition: { duration: 0.16, ease: EASE_OUT } }} className="rounded-xl border border-border bg-white p-5 transition-shadow hover:shadow-md sm:p-6">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"><Icon className="size-[18px]" /></span>
+                  <span className="font-mono text-[10px] text-muted-foreground">0{index + 1}</span>
+                </div>
+                <h3 className="mt-5 text-sm font-semibold text-foreground">{feature.title}</h3>
+                <p className="mt-2 text-[13px] leading-[1.7] text-muted-foreground">{feature.body}</p>
+              </motion.article>
+            )
+          })}
         </motion.div>
       </div>
     </section>
   )
 }
 
+const EVIDENCE_STATES = [
+  { icon: CheckCircle2, label: 'Confirmed', title: 'Product browsing', detail: '“Customers can browse products”', note: 'A supporting quote is available.', tone: 'border-[#d7e9df] bg-[#f3f8f5] text-[#176847]' },
+  { icon: MessageSquareText, label: 'Unclear', title: 'Visual direction', detail: '“The design should feel modern”', note: 'Ask for examples or measurable criteria.', tone: 'border-[#f0e3c9] bg-[#fff9ed] text-[#93600e]' },
+  { icon: CircleHelp, label: 'Missing', title: 'Payment provider', detail: 'No provider named in the request', note: 'A decision is needed; do not assume one.', tone: 'border-border bg-[#f6f7f7] text-[#56635d]' },
+]
+
 export function ResultsBand() {
   return (
-    <section id="results" className="scroll-mt-20 bg-background pb-20">
+    <section id="evidence" className="scroll-mt-20 bg-[#f6f8f7] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <ScrollReveal className="grid gap-10 overflow-hidden rounded-3xl bg-primary p-8 text-primary-foreground md:p-12 lg:grid-cols-2 lg:items-center">
-          <div className="flex flex-col gap-6">
-            <h2 className="text-3xl font-bold tracking-tight text-balance md:text-4xl">
-              Clarity that climbs with <span className="text-chart-4">every step</span>
-            </h2>
-            <p className="max-w-md leading-relaxed text-primary-foreground/80">
-              Average clarity score across demo briefs, from the client&apos;s raw message to final approval.
-            </p>
-            <dl className="grid grid-cols-2 gap-6">
-              <div className="border-l-2 border-chart-4/50 pl-4">
-                <dt className="text-sm text-primary-foreground/70">Fewer scope revisions</dt>
-                <dd className="text-3xl font-bold"><AnimatedCounter value={3} suffix="×" /></dd>
-              </div>
-              <div className="border-l-2 border-chart-4/50 pl-4">
-                <dt className="text-sm text-primary-foreground/70">Avg. clarity at approval</dt>
-                <dd className="text-3xl font-bold"><AnimatedCounter value={96} /></dd>
-              </div>
-              <div className="border-l-2 border-chart-4/50 pl-4">
-                <dt className="text-sm text-primary-foreground/70">Quotes traced to source</dt>
-                <dd className="text-3xl font-bold"><AnimatedCounter value={100} suffix="%" /></dd>
-              </div>
-              <div className="border-l-2 border-chart-4/50 pl-4">
-                <dt className="text-sm text-primary-foreground/70">From request to brief</dt>
-                <dd className="text-3xl font-bold">&lt; 1 min</dd>
-              </div>
-            </dl>
+        <div className="grid items-start gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">The evidence model</span>
+            <h2 className="mt-3 text-[30px] leading-tight font-semibold tracking-[-0.035em] text-foreground text-balance md:text-[38px]">Clear labels. Traceable decisions.</h2>
+            <p className="mt-4 text-sm leading-[1.8] text-muted-foreground">BriefReady does not treat every extracted statement as a confirmed requirement. Each item is classified by the evidence available in the original request.</p>
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#d7e9df] bg-white p-4">
+              <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
+              <p className="text-xs leading-relaxed text-muted-foreground">AI can organize and flag information. The client still reviews the questions and approves the final scope.</p>
+            </div>
           </div>
-          <div className="rounded-2xl bg-primary-foreground/5 p-4 ring-1 ring-primary-foreground/10">
-            <ResultsChart />
+          <div className="space-y-3">
+            {EVIDENCE_STATES.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <motion.article key={item.label} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.05 }} className="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className={`flex size-9 items-center justify-center rounded-lg border ${item.tone}`}><Icon className="size-4" /></span>
+                      <div><p className="text-sm font-semibold text-foreground">{item.title}</p><p className="mt-0.5 text-[11px] text-muted-foreground">{item.label} requirement</p></div>
+                    </div>
+                    <span className={`rounded-md border px-2.5 py-1 text-[10px] font-semibold ${item.tone}`}>{item.label}</span>
+                  </div>
+                  <blockquote className="mt-4 border-l-2 border-border pl-3 text-xs leading-relaxed text-foreground">{item.detail}</blockquote>
+                  <p className="mt-2 text-[11px] text-muted-foreground">{item.note}</p>
+                </motion.article>
+              )
+            })}
+            <p className="px-1 text-[10px] text-muted-foreground">Illustrative example to explain the classification model.</p>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   )
 }
 
 const STEPS = [
-  { icon: PenLine, title: 'Describe', body: 'Paste or type the client’s request in plain language.' },
-  { icon: ScanSearch, title: 'Analyze', body: 'BriefReady sorts requirements into confirmed, unclear, and missing.' },
-  { icon: Send, title: 'Clarify', body: 'Answer generated questions to close every gap.' },
-  { icon: ShieldCheck, title: 'Approve', body: 'Sign off on the brief and share it with your builder.' },
+  { icon: PenIcon, title: 'Submit the idea', body: 'The client describes the project in their own words.' },
+  { icon: ScanSearch, title: 'Extract requirements', body: 'The request is separated into individual requirements.' },
+  { icon: FileSearch, title: 'Classify evidence', body: 'Each item is marked confirmed, unclear or missing.' },
+  { icon: MessageSquareText, title: 'Resolve questions', body: 'The client answers focused clarification questions.' },
+  { icon: ClipboardList, title: 'Review the brief', body: 'The scope and deliverables are organized for review.' },
+  { icon: ShieldCheck, title: 'Approve and export', body: 'The client approves the baseline and shares the output.' },
 ]
+
+function PenIcon(props: React.ComponentProps<typeof ClipboardList>) {
+  return <FileCheck2 {...props} />
+}
 
 export function Process() {
   return (
-    <section id="process" className="scroll-mt-20 bg-card py-20">
+    <section id="process" className="scroll-mt-20 bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHead eyebrow="Our process" title="A simple 4-step workflow" body="The same path every time, so nothing slips through between kickoff and delivery." />
-        <motion.ol
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="mt-14 grid gap-8 md:grid-cols-4"
-        >
-          {STEPS.map((s, i) => (
-            <motion.li
-              key={s.title}
-              variants={staggerItem}
-              whileHover={{ y: -4 }}
-              className="relative flex flex-col items-center text-center"
-            >
-              {i < STEPS.length - 1 && (
-                <span className="absolute top-8 left-[calc(50%+3rem)] hidden h-px w-[calc(100%-6rem)] border-t-2 border-dashed border-brand/30 md:block" aria-hidden="true" />
-              )}
-              <span className="relative flex size-16 items-center justify-center rounded-2xl bg-secondary text-primary transition-transform">
-                <s.icon className="size-7" aria-hidden="true" />
-                <span className="absolute -top-2 -left-2 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                  {i + 1}
-                </span>
-              </span>
-              <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 max-w-56 leading-relaxed text-muted-foreground">{s.body}</p>
-            </motion.li>
-          ))}
-        </motion.ol>
+        <SectionHead eyebrow="How it works" title="A deliberate path from idea to approval" body="Six connected steps keep the original request, open decisions and approved scope in one place." />
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {STEPS.map((step, index) => {
+            const Icon = step.icon
+            return (
+              <motion.article key={step.title} variants={staggerItem} className="relative rounded-xl border border-border bg-[#fbfcfb] p-5 sm:p-6">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"><Icon className="size-[18px]" /></span>
+                  <span className="font-mono text-[11px] text-muted-foreground">STEP 0{index + 1}</span>
+                </div>
+                <h3 className="mt-5 text-sm font-semibold">{step.title}</h3>
+                <p className="mt-2 text-[13px] leading-[1.7] text-muted-foreground">{step.body}</p>
+              </motion.article>
+            )
+          })}
+        </motion.div>
       </div>
     </section>
   )
@@ -166,128 +150,104 @@ export function Process() {
 
 export function Testimonial() {
   return (
-    <section className="bg-card pb-20">
+    <section className="bg-[#f6f8f7] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <ScrollReveal className="grid overflow-hidden rounded-3xl border bg-secondary lg:grid-cols-2">
-          <Image
-            src="/images/team-review.png"
-            alt="A client and a freelancer reviewing a project brief together on a laptop"
-            width={1200}
-            height={800}
-            className="h-full min-h-72 w-full object-cover"
-          />
-          <div className="flex flex-col justify-center gap-6 p-8 md:p-12">
-            <Quote className="size-10 text-brand" aria-hidden="true" />
-            <blockquote className="text-2xl leading-snug font-semibold text-balance">
-              &ldquo;We used to discover missing requirements halfway through a build. Now the gaps show up before we quote.&rdquo;
-            </blockquote>
-            <div>
-              <p className="font-semibold">Priya Menon</p>
-              <p className="text-sm text-muted-foreground">Founder, Northline Studio</p>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">The output</span>
+            <h2 className="mt-3 text-[30px] leading-tight font-semibold tracking-[-0.035em] text-foreground text-balance md:text-[38px]">A brief both sides can actually review.</h2>
+            <p className="mt-4 text-sm leading-[1.8] text-muted-foreground">The result is not just a block of AI-generated text. It is a structured record of requirements, supporting evidence, unresolved questions and deliverables.</p>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <div className="flex items-center gap-3 border-b border-border px-5 py-4">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-secondary text-primary"><FileCheck2 className="size-4" /></span>
+              <div className="min-w-0 flex-1"><p className="text-xs font-semibold">Project brief</p><p className="mt-0.5 text-[10px] text-muted-foreground">Example output structure</p></div>
+              <span className="rounded-md bg-[#fff7e8] px-2 py-1 text-[10px] font-semibold text-[#93600e]">Awaiting review</span>
+            </div>
+            <div className="grid gap-0 sm:grid-cols-2">
+              <div className="border-b border-border p-5 sm:border-r">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Scope summary</p>
+                <p className="mt-2 text-sm font-semibold">E-commerce website</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">A concise summary of the project intent and the requirements identified from the source request.</p>
+              </div>
+              <div className="border-b border-border p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Requirement evidence</p>
+                <div className="mt-3 space-y-2">
+                  <p className="flex items-center gap-2 text-xs"><CheckCircle2 className="size-3.5 text-brand" /> Confirmed items with quotes</p>
+                  <p className="flex items-center gap-2 text-xs"><MessageSquareText className="size-3.5 text-[#b7791f]" /> Unclear wording to resolve</p>
+                  <p className="flex items-center gap-2 text-xs"><CircleHelp className="size-3.5 text-muted-foreground" /> Missing decisions to discuss</p>
+                </div>
+              </div>
+              <div className="p-5 sm:border-r">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Open clarifications</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Questions remain visible until the client provides an answer.</p>
+              </div>
+              <div className="p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Deliverables</p>
+                <div className="mt-3 space-y-2">
+                  {['Catalog and product pages', 'Cart and checkout flow', 'Payment setup'].map((item) => <p key={item} className="flex items-center gap-2 text-xs text-foreground"><span className="size-3.5 rounded border border-input" />{item}</p>)}
+                </div>
+              </div>
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   )
 }
 
-const PLANS = [
-  { name: 'Starter', price: '$0', note: 'For trying it out', features: ['5 briefs per month', 'Evidence linking', 'Copy as Markdown'], featured: false },
-  { name: 'Pro', price: '$19', note: 'For active freelancers', features: ['Unlimited briefs', 'Client approval flow', 'Deliverable tracking', 'Priority support'], featured: true },
-  { name: 'Studio', price: '$49', note: 'For agencies & teams', features: ['Everything in Pro', 'Shared workspace', 'Role-based views', 'Brief analytics'], featured: false },
+const AUDIENCES = [
+  { icon: UserRound, title: 'Clients and project owners', body: 'Describe what you want to build, answer clarifications and approve the final scope.' },
+  { icon: BriefcaseBusiness, title: 'Freelancers and delivery teams', body: 'Review source-backed requirements, identify unanswered decisions and prepare a clear handoff.' },
 ]
 
 export function Pricing() {
   return (
-    <section id="pricing" className="scroll-mt-20 bg-background py-20">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHead eyebrow="Pricing" title="Simple, transparent pricing" />
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-14 grid gap-6 md:grid-cols-3 md:items-center"
-        >
-          {PLANS.map((p) => (
-            <motion.article
-              key={p.name}
-              variants={staggerItem}
-              whileHover={{ y: -5, transition: { duration: 0.2, ease: EASE_OUT } }}
-              className={cn(
-                'flex flex-col gap-6 rounded-2xl border p-7 transition-shadow',
-                p.featured ? 'bg-primary text-primary-foreground shadow-xl md:py-10' : 'glass-panel hover:shadow-md',
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="font-semibold">{p.name}</h3>
-                {p.featured && <span className="rounded-full bg-card px-2.5 py-0.5 text-xs font-semibold text-primary">Popular</span>}
-              </div>
-              <p>
-                <span className="text-4xl font-bold">{p.price}</span>
-                <span className={cn('text-sm', p.featured ? 'text-primary-foreground/70' : 'text-muted-foreground')}> /mo</span>
-              </p>
-              <p className={cn('-mt-4 text-sm', p.featured ? 'text-primary-foreground/70' : 'text-muted-foreground')}>{p.note}</p>
-              <ul className="flex flex-col gap-3 text-sm">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2">
-                    <Check className={cn('size-4', p.featured ? 'text-chart-4' : 'text-brand')} aria-hidden="true" /> {f}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/dashboard/new"
-                className={cn(
-                  'mt-2 rounded-xl px-4 py-3 text-center font-semibold transition-transform active:scale-[0.98]',
-                  p.featured ? 'bg-card text-primary hover:opacity-90' : 'border hover:bg-muted',
-                )}
-              >
-                Get started
-              </Link>
-            </motion.article>
-          ))}
-        </motion.div>
+    <section id="workspace" className="scroll-mt-20 bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionHead eyebrow="One shared workspace" title="Designed for the people defining and delivering the work" body="Clients and builders look at the same project intent, with role-appropriate actions at each stage." />
+        <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
+          {AUDIENCES.map((audience) => {
+            const Icon = audience.icon
+            return (
+              <article key={audience.title} className="rounded-xl border border-border bg-white p-6 shadow-sm">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-primary"><Icon className="size-5" /></span>
+                <h3 className="mt-5 text-base font-semibold">{audience.title}</h3>
+                <p className="mt-2 text-sm leading-[1.75] text-muted-foreground">{audience.body}</p>
+              </article>
+            )
+          })}
+        </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">Current repository build: interactive frontend demo. Account authentication and persistent server-backed workspaces are not represented as live features.</p>
       </div>
     </section>
   )
 }
 
 const FAQS = [
-  { q: 'Does BriefReady invent requirements?', a: 'No. Confirmed and unclear requirements always quote the client’s own words. Anything not in the request is marked as missing, never filled in.' },
-  { q: 'Who is it for — clients or freelancers?', a: 'Both. Clients describe and approve scope; freelancers audit requests and send clarification questions. Switch roles anytime.' },
-  { q: 'Can I edit the generated brief?', a: 'Yes. Title, summary, answers, and deliverables are all editable inline, and you can copy the final brief as Markdown.' },
-  { q: 'Where is my data stored?', a: 'In this demo, everything stays in your browser. Nothing is sent to a server.' },
-  { q: 'What counts as an unclear requirement?', a: 'Subjective words like “modern”, “fast”, or “simple” that need a measurable definition before work starts.' },
-  { q: 'Can I cancel anytime?', a: 'Yes. Plans are month-to-month and the Starter tier is free forever.' },
+  { q: 'Does BriefReady invent requirements?', a: 'It should not. Confirmed items need evidence from the original request. Ambiguous wording is marked unclear, and details that are not stated are surfaced as missing decisions.' },
+  { q: 'Can I answer clarification questions?', a: 'Yes. The workspace includes a clarification flow where responses can be recorded against the relevant brief.' },
+  { q: 'Can I edit the generated brief?', a: 'The current frontend demo supports editing brief text, recording clarification answers, updating deliverables and copying the result.' },
+  { q: 'Where is demo data stored?', a: 'The current frontend demo stores its sample briefs and profile in this browser using local storage. It does not send those demo updates to the backend.' },
+  { q: 'Does approving a brief mean a contract is signed?', a: 'No. Approval records agreement on the project brief in the scoping workflow. Contracts, payments and escrow are outside the core MVP scope.' },
+  { q: 'Can clients and freelancers use the same workspace?', a: 'The demo supports switching between client and freelancer views. Production identity management and multi-user collaboration need a connected authentication and persistence layer.' },
 ]
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-card py-20">
+    <section id="faq" className="scroll-mt-20 bg-[#f6f8f7] py-20 md:py-24">
       <div className="mx-auto max-w-5xl px-5 md:px-8">
-        <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-12 grid gap-4 md:grid-cols-2"
-        >
-          {FAQS.map((f) => (
-            <motion.details
-              key={f.q}
-              variants={staggerItem}
-              className="glass-panel group rounded-xl border p-5 transition-shadow open:shadow-sm"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                {f.q}
-                <span className="text-xl text-brand transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+        <SectionHead eyebrow="Questions" title="Useful details before you begin" />
+        <div className="mt-10 grid gap-3 md:grid-cols-2">
+          {FAQS.map((item) => (
+            <details key={item.q} className="group rounded-xl border border-border bg-white p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-foreground">
+                {item.q}<span className="text-lg font-normal text-brand transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{f.a}</p>
-            </motion.details>
+              <p className="mt-3 text-[13px] leading-[1.75] text-muted-foreground">{item.a}</p>
+            </details>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -295,43 +255,45 @@ export function Faq() {
 
 export function CtaFooter() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
-        <ScrollReveal className="flex flex-col items-start justify-between gap-6 border-b border-primary-foreground/15 pb-12 md:flex-row md:items-center">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-balance">Ready to scope your next project?</h2>
-            <p className="mt-2 text-primary-foreground/75">Paste a client request and get a structured brief in seconds.</p>
+    <footer className="bg-[#102820] text-white">
+      <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
+        <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-10 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9bd4b8]">Start with clarity</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-balance md:text-4xl">Make the expectations visible before kickoff.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/65">Bring a project request. Leave with a draft that can be reviewed and improved.</p>
           </div>
-          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-            <Link href="/dashboard/new" className="inline-flex items-center gap-2 rounded-full bg-card px-6 py-3.5 font-semibold text-primary shadow-sm hover:opacity-95">
-              Generate a brief <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </motion.div>
-        </ScrollReveal>
-        <div className="grid gap-10 pt-12 sm:grid-cols-2 md:grid-cols-4">
-          <div className="flex flex-col gap-3">
-            <span className="flex items-center gap-3">
-              <LogoMark className="bg-card text-primary" />
-              <span className="text-lg font-bold tracking-tight">BriefReady</span>
-            </span>
-            <p className="text-sm leading-relaxed text-primary-foreground/70">Evidence-backed scoping for clients and the people who build for them.</p>
-          </div>
-          {[
-            { h: 'Product', l: [['Features', '#features'], ['How it works', '#process'], ['Pricing', '#pricing']] },
-            { h: 'Workspace', l: [['Overview', '/dashboard'], ['New brief', '/dashboard/new'], ['My briefs', '/dashboard/briefs']] },
-            { h: 'Support', l: [['Help center', '/dashboard/help'], ['FAQ', '#faq'], ['Settings', '/dashboard/settings']] },
-          ].map((col) => (
-            <div key={col.h}>
-              <h3 className="font-semibold">{col.h}</h3>
-              <ul className="mt-3 flex flex-col gap-2 text-sm text-primary-foreground/70">
-                {col.l.map(([label, href]) => (
-                  <li key={label}><Link href={href} className="hover:text-primary-foreground">{label}</Link></li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <Link href="/dashboard/new" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#102820] transition hover:bg-[#eaf4ef]">
+            Create a project brief <ArrowRight className="size-4" />
+          </Link>
         </div>
-        <p className="mt-12 text-sm text-primary-foreground/60">© 2026 BriefReady. All rights reserved.</p>
+        <div className="grid gap-10 py-10 sm:grid-cols-2 md:grid-cols-4">
+          <div className="sm:col-span-2">
+            <div className="flex items-center gap-3"><LogoMark className="bg-white text-primary" /><span className="text-base font-semibold tracking-tight">BriefReady</span></div>
+            <p className="mt-3 max-w-sm text-xs leading-[1.8] text-white/60">Evidence-backed project scoping for clients and the people who build for them.</p>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold text-white/85">Product</h3>
+            <ul className="mt-3 space-y-2 text-xs text-white/60">
+              <li><a className="hover:text-white" href="#features">Features</a></li>
+              <li><a className="hover:text-white" href="#process">How it works</a></li>
+              <li><a className="hover:text-white" href="#evidence">Evidence model</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold text-white/85">Workspace</h3>
+            <ul className="mt-3 space-y-2 text-xs text-white/60">
+              <li><Link className="hover:text-white" href="/dashboard">Overview</Link></li>
+              <li><Link className="hover:text-white" href="/dashboard/new">New brief</Link></li>
+              <li><Link className="hover:text-white" href="/dashboard/profile">Profile</Link></li>
+              <li><Link className="hover:text-white" href="/dashboard/help">Help & support</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="flex flex-col justify-between gap-2 border-t border-white/15 pt-5 text-[10px] text-white/45 sm:flex-row">
+          <p>© {new Date().getFullYear()} BriefReady</p>
+          <p>Project scoping, with the evidence kept in view.</p>
+        </div>
       </div>
     </footer>
   )
