@@ -1,122 +1,63 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { Briefcase, Check, FlaskConical, RotateCcw, Save, User, UserCheck } from 'lucide-react'
-import { EASE_OUT } from '@/components/motion/primitives'
+import { Link } from '@/components/navigation/link'
+import { ArrowUpRight, Database, RotateCcw, ShieldCheck, SlidersHorizontal, UserRound } from 'lucide-react'
 import { actions, useAppState } from '@/lib/store'
-import type { Role } from '@/lib/types'
-import { cn } from '@/lib/utils'
-
-const ROLES: { role: Role; title: string; body: string; icon: typeof User }[] = [
-  { role: 'client', title: 'Client / Project Owner', body: 'Submit project ideas, clarify scope, and approve the final brief.', icon: UserCheck },
-  { role: 'freelancer', title: 'Freelancer / Builder', body: 'Audit client requests, inspect source quotes, and copy clarification questions.', icon: Briefcase },
-]
 
 export function SettingsPanel() {
   const { profile, briefs } = useAppState()
-  const [name, setName] = useState(profile.name)
-  const [role, setRole] = useState<Role>(profile.role)
-  const [saved, setSaved] = useState(false)
+  const [resetMessage, setResetMessage] = useState('')
 
-  function save(e: React.FormEvent) {
-    e.preventDefault()
-    actions.saveProfile({ name: name.trim() || profile.name, role })
-    setSaved(true)
-    setTimeout(() => setSaved(false), 1600)
+  function resetDemo() {
+    if (!window.confirm('Reset all local demo data? This restores the sample briefs and default profile in this browser.')) return
+    actions.resetDemo()
+    setResetMessage('Demo data has been restored in this browser.')
   }
 
   return (
-    <div className="grid w-full gap-4 lg:grid-cols-3">
-      <motion.form
-        onSubmit={save}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: EASE_OUT }}
-        className="glass-panel rounded-2xl border p-5 lg:col-span-2"
-      >
-        <h2 className="flex items-center gap-2 border-b pb-3.5 text-base font-semibold">
-          <User className="size-4 text-primary" aria-hidden="true" /> Workspace Profile &amp; Role
-        </h2>
-        <div className="mt-4 flex flex-col gap-1.5">
-          <label htmlFor="display-name" className="text-xs font-medium">Display Name</label>
-          <input
-            id="display-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="h-10 rounded-lg border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-        </div>
-        <fieldset className="mt-4">
-          <legend className="mb-1.5 text-xs font-medium">Active Role</legend>
-          <div className="grid gap-2.5 md:grid-cols-2">
-            {ROLES.map((r) => (
-              <label
-                key={r.role}
-                className={cn(
-                  'flex cursor-pointer gap-2.5 rounded-lg border p-3.5 transition-colors',
-                  role === r.role ? 'border-brand bg-secondary/60 ring-1 ring-brand/40' : 'hover:bg-muted/50',
-                )}
-              >
-                <input type="radio" name="role" value={r.role} checked={role === r.role} onChange={() => setRole(r.role)} className="sr-only" />
-                <r.icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                <span>
-                  <span className="block text-xs font-semibold">{r.title}</span>
-                  <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{r.body}</span>
-                </span>
-              </label>
-            ))}
+    <div className="space-y-6">
+      <section className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+        <div className="flex items-start gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"><SlidersHorizontal className="size-[18px]" /></span>
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold">Workspace settings</h2>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Manage your workspace identity and data. Profile details are kept separate from general workspace settings.</p>
           </div>
-        </fieldset>
-        <div className="mt-4 flex justify-end border-t pt-3.5">
-          <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90">
-            {saved ? <Check className="size-3.5" aria-hidden="true" /> : <Save className="size-3.5" aria-hidden="true" />}
-            {saved ? 'Saved' : 'Save Settings'}
-          </button>
         </div>
-      </motion.form>
+        <Link href="/dashboard/profile" className="mt-5 flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-muted/50">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"><UserRound className="size-4" /></span>
+          <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-foreground">Profile and role</span><span className="mt-1 block text-[11px] text-muted-foreground">Signed in locally as {profile.name} · {profile.role === 'client' ? 'Client / Project owner' : 'Freelancer / Builder'}</span></span>
+          <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
+        </Link>
+      </section>
 
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, delay: 0.08, ease: EASE_OUT }}
-        className="glass-panel rounded-2xl border p-5"
-      >
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <FlaskConical className="size-4 text-primary" aria-hidden="true" /> Frontend Demo Mode
-        </h2>
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Brief generation and clarification updates run locally with demo data. No backend requests are sent, and your demo briefs stay saved in this browser.
-        </p>
-        <span className="mt-3 inline-block rounded-full border border-brand/30 bg-secondary px-2.5 py-1 text-xs font-semibold text-primary">
-          Active · Frontend only
-        </span>
-      </motion.section>
-
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, delay: 0.14, ease: EASE_OUT }}
-        className="glass-panel rounded-2xl border p-6 md:p-8"
-      >
-        <h2 className="text-xl font-semibold">Sample &amp; Session Data</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          {briefs.length} brief{briefs.length === 1 ? '' : 's'} stored in this browser. Resetting restores the three sample briefs and the default profile.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            if (window.confirm('Reset all demo data?')) {
-              actions.resetDemo()
-              setName('Abhishek Pathak')
-              setRole('client')
-            }
-          }}
-          className="mt-4 inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 font-semibold text-destructive hover:bg-muted"
-        >
-          <RotateCcw className="size-4" aria-hidden="true" /> Reset demo data
+      <section className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+        <div className="flex items-start gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"><Database className="size-[18px]" /></span>
+          <div>
+            <h2 className="text-sm font-semibold">Demo data and storage</h2>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">This frontend build uses browser local storage for sample briefs, answers, profile details and deliverable updates. It does not send these changes to the backend.</p>
+          </div>
+        </div>
+        <dl className="mt-5 grid gap-4 rounded-xl bg-[#f7f9f8] p-4 sm:grid-cols-3">
+          <div><dt className="text-[11px] text-muted-foreground">Stored briefs</dt><dd className="mt-1 text-lg font-semibold tabular-nums">{briefs.length}</dd></div>
+          <div><dt className="text-[11px] text-muted-foreground">Storage scope</dt><dd className="mt-1 text-sm font-semibold">This browser</dd></div>
+          <div><dt className="text-[11px] text-muted-foreground">Backend sync</dt><dd className="mt-1 text-sm font-semibold">Not connected</dd></div>
+        </dl>
+        {resetMessage && <p role="status" className="mt-4 text-xs font-medium text-primary">{resetMessage}</p>}
+        <button type="button" onClick={resetDemo} className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg border border-[#e8c9c4] px-4 text-xs font-semibold text-destructive transition-colors hover:bg-red-50">
+          <RotateCcw className="size-3.5" /> Reset demo data
         </button>
-      </motion.section>
+      </section>
+
+      <section className="flex items-start gap-3 rounded-xl border border-[#d7e9df] bg-[#f3f8f5] p-5">
+        <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
+        <div>
+          <h2 className="text-xs font-semibold text-foreground">Human approval remains in control</h2>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">BriefReady helps organize requirements and evidence. A person must review the outstanding decisions and approve the brief before it is treated as the agreed scope.</p>
+        </div>
+      </section>
     </div>
   )
 }
