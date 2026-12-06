@@ -57,7 +57,7 @@ export function Overview() {
       ? new Date(now.getFullYear(), now.getMonth(), 1)
       : period === 'last-30'
         ? new Date(now.getTime() - 30 * 86400000)
-        : new Date(Math.min(...briefs.map((b) => +new Date(b.createdAt)), +now))
+        : new Date(briefs.length ? Math.min(...briefs.map((b) => +new Date(b.createdAt))) : +now)
 
   const stats: Stat[] = [
     { title: 'Total Briefs', value: scoped.length, description: 'Project briefs in your workspace', footnote: 'Across this reporting period', icon: FileText, tone: 'brand' },
