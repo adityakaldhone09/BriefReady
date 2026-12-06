@@ -11,6 +11,7 @@ import Help from './dashboard/help/page'
 import NewBrief from './dashboard/new/page'
 import Pending from './dashboard/pending/page'
 import Settings from './dashboard/settings/page'
+import Profile from './dashboard/profile/page'
 import { EASE_OUT } from '@/components/motion/primitives'
 
 export default function AppRouter() {
@@ -41,6 +42,7 @@ export default function AppRouter() {
           <Route path="help" element={<Help />} />
           <Route path="new" element={<NewBrief />} />
           <Route path="pending" element={<Pending />} />
+          <Route path="profile" element={<Profile />} />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>
