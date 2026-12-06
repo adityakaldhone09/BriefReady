@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Link } from '@/components/navigation/link'
+import { Link } from '@/components/navigation/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   AlertTriangle,
@@ -11,6 +12,7 @@ import {
   MessageSquareText,
   PackageCheck,
   RefreshCw,
+  ArrowUpRight,
   ArrowUpRight,
   type LucideIcon,
 } from 'lucide-react'
@@ -33,7 +35,7 @@ function greeting(date: Date) {
   return 'Good evening'
 }
 
-const fmt = (d: Date) => d.toISOString().slice(0, 10)
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined })
 
 interface Stat {
   title: string
@@ -74,7 +76,7 @@ export function Overview() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE_OUT }}
-        className="relative flex min-h-[132px] flex-col justify-center overflow-hidden rounded-2xl border border-white/20 bg-white px-6 py-6 text-foreground shadow-sm md:px-8 md:py-7"
+        className="relative flex min-h-[132px] flex-col justify-center overflow-hidden rounded-2xl border border-border bg-white px-6 py-6 text-foreground shadow-sm md:px-8 md:py-7"
       >
         <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-primary-foreground/10" aria-hidden="true" />
         <motion.div
@@ -86,10 +88,10 @@ export function Overview() {
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
-              Operations overview
+              Workspace overview
               <span className="size-1.5 animate-pulse rounded-full bg-chart-4" aria-hidden="true" />
             </p>
-            <h1 className="mt-2 text-balance text-2xl font-bold tracking-tight md:text-[32px]">
+            <h1 className="mt-2 text-balance text-[26px] font-semibold tracking-[-0.035em] md:text-[30px]">
               {greeting(now)}, {profile.name.split(' ')[0]}
             </h1>
             <p className="mt-1.5 text-pretty text-sm text-muted-foreground">
@@ -196,6 +198,31 @@ export function Overview() {
       >
         <ScopeTimelineChart briefs={scoped} />
       </motion.div>
+
+      <section className="overflow-hidden rounded-xl border border-border bg-white shadow-sm" aria-labelledby="recent-briefs-heading">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+          <div><h2 id="recent-briefs-heading" className="text-sm font-semibold">Recent briefs</h2><p className="mt-1 text-xs text-muted-foreground">Pick up where you left off.</p></div>
+          <Link href="/dashboard/briefs" className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition hover:text-brand">View all <ArrowUpRight className="size-3.5" /></Link>
+        </div>
+        {briefs.length > 0 ? (
+          <div className="divide-y divide-border">
+            {[...briefs].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 4).map((brief) => {
+              const confirmed = brief.requirements.filter((item) => item.status === 'confirmed').length
+              const unresolved = openClarifications(brief)
+              return (
+                <Link key={brief.id} href={'/dashboard/briefs/' + brief.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5 transition hover:bg-muted/50 sm:flex-nowrap">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"><FileText className="size-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold text-foreground">{brief.title}</span><span className="mt-1 block text-[11px] text-muted-foreground">{brief.id} · {confirmed} confirmed requirements</span></span>
+                  <span className={cn('rounded-full px-2.5 py-1 text-[10px] font-semibold', brief.status === 'approved' ? 'bg-secondary text-primary' : 'bg-warning-soft text-warning-foreground')}>{brief.status === 'approved' ? 'Approved' : unresolved ? unresolved + ' open questions' : 'Draft'}</span>
+                  <ArrowUpRight className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
+                </Link>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="px-5 py-10 text-center"><p className="text-sm font-medium">No briefs yet</p><p className="mt-1 text-xs text-muted-foreground">Create your first brief to see it here.</p><Link href="/dashboard/new" className="mt-3 inline-flex rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white">Create a brief</Link></div>
+        )}
+      </section>
     </div>
   )
 }
