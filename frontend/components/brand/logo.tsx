@@ -1,30 +1,27 @@
-import { FileCheck2 } from 'lucide-react'
+import { ClipboardCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function LogoMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground',
+        'relative flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-primary text-primary-foreground shadow-sm shadow-primary/15',
         className,
       )}
       aria-hidden="true"
     >
-      <FileCheck2 className="size-4" strokeWidth={2} />
+      <ClipboardCheck className="size-[19px]" strokeWidth={2.1} />
     </span>
   )
 }
 
 export function Logo({ subtitle = true, className }: { subtitle?: boolean; className?: string }) {
   return (
-    <span className={cn('flex items-center gap-2', className)}>
+    <span className={cn('flex items-center gap-2.5', className)}>
       <LogoMark />
-      <span className="flex flex-col leading-tight">
-        <span className="flex items-center gap-1.5">
-          <span className="text-sm font-bold tracking-tight text-foreground">BriefReady</span>
-          <span className="rounded bg-secondary px-1 py-0.5 text-[9px] font-semibold text-secondary-foreground">AI</span>
-        </span>
-        {subtitle && <span className="text-[10px] text-muted-foreground">Evidence-backed scoping</span>}
+      <span className="flex min-w-0 flex-col leading-tight">
+        <span className="text-[15px] font-bold tracking-[-0.035em] text-foreground">BriefReady</span>
+        {subtitle && <span className="mt-0.5 text-[10px] font-medium tracking-[0.01em] text-muted-foreground">Project scoping workspace</span>}
       </span>
     </span>
   )
