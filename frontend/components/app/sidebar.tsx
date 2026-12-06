@@ -89,11 +89,6 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
           <button type="button" onClick={onCloseMobile} className="rounded-md p-2 text-muted-foreground hover:bg-muted lg:hidden" aria-label="Close menu"><X className="size-5" /></button>
         </div>
 
-        <div className={cn('px-5 pb-3 pt-5', collapsed && 'lg:hidden')}>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">Workspace</p>
-          <p className="mt-1 text-xs text-muted-foreground">{isClient ? 'Client workspace' : 'Freelancer workspace'}</p>
-        </div>
-
         <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Main">
           <p className={cn('mb-2 px-3 pt-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground', collapsed && 'lg:sr-only')}>Workspace</p>
           <ul className="flex flex-col gap-1">{MAIN_NAV.map(renderItem)}</ul>
