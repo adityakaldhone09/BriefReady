@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Link } from '@/components/navigation/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   AlertTriangle,
@@ -10,6 +11,7 @@ import {
   MessageSquareText,
   PackageCheck,
   RefreshCw,
+  ArrowUpRight,
   type LucideIcon,
 } from 'lucide-react'
 import {
@@ -72,7 +74,7 @@ export function Overview() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE_OUT }}
-        className="relative flex min-h-[132px] flex-col justify-center overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-r from-[#094e3a] via-[#0b5d45] to-[#117254] px-6 py-6 text-primary-foreground shadow-[0_14px_34px_rgba(11,93,69,0.2)] md:px-8 md:py-7"
+        className="relative flex min-h-[132px] flex-col justify-center overflow-hidden rounded-2xl border border-white/20 bg-white px-6 py-6 text-foreground shadow-sm md:px-8 md:py-7"
       >
         <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-primary-foreground/10" aria-hidden="true" />
         <motion.div
@@ -83,19 +85,19 @@ export function Overview() {
         />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-foreground/80">
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
               Operations overview
               <span className="size-1.5 animate-pulse rounded-full bg-chart-4" aria-hidden="true" />
             </p>
             <h1 className="mt-2 text-balance text-2xl font-bold tracking-tight md:text-[32px]">
               {greeting(now)}, {profile.name.split(' ')[0]}
             </h1>
-            <p className="mt-1.5 text-pretty text-sm text-primary-foreground/85">
+            <p className="mt-1.5 text-pretty text-sm text-muted-foreground">
               Transform unclear client ideas into structured, evidence-backed project briefs.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-medium whitespace-nowrap text-primary-foreground/90">
+            <span className="font-mono text-xs font-medium whitespace-nowrap text-muted-foreground">
               {fmt(start)} – {fmt(now)}
             </span>
             <motion.button
@@ -103,7 +105,7 @@ export function Overview() {
               onClick={() => setRefreshKey((k) => k + 1)}
               whileHover={{ y: -1, scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
-              className="flex items-center gap-1.5 rounded-lg border border-white/60 bg-white/90 px-4 py-2 text-xs font-semibold text-primary shadow-sm backdrop-blur-md transition hover:bg-white"
+              className="flex items-center gap-1.5 rounded-lg border border-border bg-white px-4 py-2 text-xs font-semibold text-foreground shadow-sm transition hover:bg-muted"
             >
               <motion.span
                 key={refreshKey}
@@ -149,7 +151,7 @@ export function Overview() {
                 variants={staggerItem}
                 whileHover={{ y: -3, transition: { duration: 0.18, ease: EASE_OUT } }}
                 className={cn(
-                  'glass-panel relative flex min-h-[142px] flex-col overflow-hidden rounded-2xl border border-t-[3px] p-5 transition-shadow hover:shadow-[0_14px_34px_rgba(11,93,69,0.12)]',
+                  'relative flex min-h-[142px] flex-col overflow-hidden rounded-xl border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md',
                   s.tone === 'brand' ? 'border-t-brand' : 'border-t-warning',
                 )}
               >
