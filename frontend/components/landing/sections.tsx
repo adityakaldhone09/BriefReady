@@ -5,11 +5,9 @@ import { Link } from '@/components/navigation/link'
 import {
   ArrowRight,
   BriefcaseBusiness,
-  Check,
   CheckCircle2,
   CircleHelp,
   ClipboardCheck,
-  ClipboardList,
   FileCheck2,
   FileSearch,
   ListChecks,
@@ -111,7 +109,7 @@ export function ResultsBand() {
 }
 
 const STEPS = [
-  { icon: PenIcon, title: 'Submit the idea', body: 'The client describes the project in their own words.' },
+  { icon: PenLine, title: 'Submit the idea', body: 'The client describes the project in their own words.' },
   { icon: ScanSearch, title: 'Extract requirements', body: 'The request is separated into individual requirements.' },
   { icon: FileSearch, title: 'Classify evidence', body: 'Each item is marked confirmed, unclear or missing.' },
   { icon: MessageSquareText, title: 'Resolve questions', body: 'The client answers focused clarification questions.' },
@@ -119,9 +117,6 @@ const STEPS = [
   { icon: ShieldCheck, title: 'Approve and export', body: 'The client approves the baseline and shares the output.' },
 ]
 
-function PenIcon(props: React.ComponentProps<typeof ClipboardList>) {
-  return <FileCheck2 {...props} />
-}
 
 export function Process() {
   return (
