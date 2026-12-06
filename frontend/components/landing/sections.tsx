@@ -12,6 +12,8 @@ import {
   FileSearch,
   ListChecks,
   MessageSquareText,
+  PenLine,
+  ClipboardList,
   ScanSearch,
   ShieldCheck,
   UserRound,
