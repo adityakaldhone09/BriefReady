@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { Link } from '@/components/navigation/link'
-import { Link } from '@/components/navigation/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   AlertTriangle,
@@ -12,7 +11,6 @@ import {
   MessageSquareText,
   PackageCheck,
   RefreshCw,
-  ArrowUpRight,
   ArrowUpRight,
   type LucideIcon,
 } from 'lucide-react'
@@ -78,18 +76,10 @@ export function Overview() {
         transition={{ duration: 0.4, ease: EASE_OUT }}
         className="relative flex min-h-[132px] flex-col justify-center overflow-hidden rounded-2xl border border-border bg-white px-6 py-6 text-foreground shadow-sm md:px-8 md:py-7"
       >
-        <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-primary-foreground/10" aria-hidden="true" />
-        <motion.div
-          animate={{ scale: [1, 1.04, 1], opacity: [0.1, 0.18, 0.1] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -right-8 top-10 size-56 rounded-full border border-primary-foreground/15"
-          aria-hidden="true"
-        />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
               Workspace overview
-              <span className="size-1.5 animate-pulse rounded-full bg-chart-4" aria-hidden="true" />
             </p>
             <h1 className="mt-2 text-balance text-[26px] font-semibold tracking-[-0.035em] md:text-[30px]">
               {greeting(now)}, {profile.name.split(' ')[0]}
@@ -119,6 +109,9 @@ export function Overview() {
               </motion.span>
               Refresh
             </motion.button>
+            <Link href="/dashboard/new" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-primary/90">
+              + New brief
+            </Link>
           </div>
         </div>
       </motion.section>
